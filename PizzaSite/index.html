@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forno Vero — Pizzerie napoletană</title>
+  <meta name="description" content="Forno Vero: pizza napoletană din aluat maturat 48 de ore, coaptă la 485°C în cuptor pe lemne. Comandă online sau construiește-ți propria pizza.">
+  <meta name="theme-color" content="#c8361f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Definiții SVG partajate (gradienți) folosite de toate pizzele generate -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="fv-crust">
+        <stop offset="0" stop-color="#f6d199"/>
+        <stop offset=".82" stop-color="#e2a85c"/>
+        <stop offset=".93" stop-color="#c98336"/>
+        <stop offset="1" stop-color="#9a5a22"/>
+      </radialGradient>
+      <radialGradient id="fv-sauce-tomato" cx=".45" cy=".4">
+        <stop offset="0" stop-color="#de5436"/>
+        <stop offset=".8" stop-color="#c63a22"/>
+        <stop offset="1" stop-color="#a92e1a"/>
+      </radialGradient>
+      <radialGradient id="fv-sauce-white" cx=".45" cy=".4">
+        <stop offset="0" stop-color="#fbf1dc"/>
+        <stop offset="1" stop-color="#ead6ad"/>
+      </radialGradient>
+      <radialGradient id="fv-sauce-pesto" cx=".45" cy=".4">
+        <stop offset="0" stop-color="#86ad45"/>
+        <stop offset="1" stop-color="#557f28"/>
+      </radialGradient>
+      <radialGradient id="fv-pepperoni" cx=".4" cy=".35">
+        <stop offset="0" stop-color="#d4523a" stop-opacity=".9"/>
+        <stop offset=".75" stop-color="#b02e1c" stop-opacity="0"/>
+        <stop offset="1" stop-color="#6e180c" stop-opacity=".8"/>
+      </radialGradient>
+      <radialGradient id="fv-gloss" cx=".35" cy=".3" r=".7">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#meniu">Sari la meniu</a>
+
+  <!-- ============================ NAVIGAȚIE ============================ -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="Forno Vero — acasă">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3 L37 35 Q20 41 3 35 Z" fill="#e9a23b"/><path d="M20 3 L37 35 Q20 41 3 35 Z" fill="none" stroke="#c8361f" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="22" r="3.2" fill="#c8361f"/><circle cx="25" cy="29" r="2.6" fill="#c8361f"/><circle cx="13" cy="30" r="2.4" fill="#c8361f"/></svg>
+        </span>
+        <span class="logo__text">Forno<em>Vero</em></span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigație principală">
+        <a href="#meniu">Meniu</a>
+        <a href="#constructor">Creează-ți pizza</a>
+        <a href="#proces">Procesul</a>
+        <a href="#recenzii">Recenzii</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <span class="open-status" id="openStatus" aria-live="polite"></span>
+        <button class="icon-btn" id="themeToggle" aria-label="Schimbă tema">
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </button>
+        <button class="cart-btn" id="cartOpen" aria-label="Deschide coșul">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+          <span>Coș</span>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Meniu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Pizzeria napoletană · din 2019</p>
+          <h1 class="hero__title reveal">
+            Aluat maturat <span class="accent">48 de ore.</span><br>
+            Copt în <span class="counter" data-to="90">0</span> de secunde.
+          </h1>
+          <p class="hero__lead reveal">
+            Făină tip 00 din Campania, roșii San Marzano DOP, fior di latte proaspăt și un cuptor pe lemne care ajunge la 485°C.
+            Fără scurtături. Fără compromisuri. Doar pizza așa cum trebuie să fie.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#meniu" class="btn btn--primary">Vezi meniul <span aria-hidden="true">→</span></a>
+            <a href="#constructor" class="btn btn--ghost">Construiește-ți pizza</a>
+          </div>
+          <dl class="stats reveal">
+            <div><dt><span class="counter" data-to="485">0</span>°C</dt><dd>temperatura cuptorului</dd></div>
+            <div><dt><span class="counter" data-to="48">0</span>h</dt><dd>fermentare lentă</dd></div>
+            <div><dt>&lt;<span class="counter" data-to="30">0</span>′</dt><dd>livrare în oraș</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__plate">
+            <div class="hero__pizza" id="heroPizza"></div>
+          </div>
+          <div class="float-chip chip-1">🌿 Busuioc din grădina noastră</div>
+          <div class="float-chip chip-2">🔥 Cuptor pe lemn de fag</div>
+          <div class="float-chip chip-3">⭐ 4.9 · 2.340 recenzii</div>
+          <span class="leaf leaf-1"></span><span class="leaf leaf-2"></span><span class="leaf leaf-3"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ BANDĂ INGREDIENTE ============================ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>San Marzano DOP</span><span>✦</span><span>Fior di latte</span><span>✦</span><span>Făină Caputo 00</span><span>✦</span>
+        <span>Busuioc genovez</span><span>✦</span><span>Parmigiano 24 luni</span><span>✦</span><span>Ulei extravirgin</span><span>✦</span>
+        <span>San Marzano DOP</span><span>✦</span><span>Fior di latte</span><span>✦</span><span>Făină Caputo 00</span><span>✦</span>
+        <span>Busuioc genovez</span><span>✦</span><span>Parmigiano 24 luni</span><span>✦</span><span>Ulei extravirgin</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ============================ MENIU ============================ -->
+    <section class="section" id="meniu">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Meniul nostru</p>
+          <h2>Douăsprezece pizze. <em>Zero compromisuri.</em></h2>
+          <p class="section__lead">Fiecare imagine de mai jos este generată în timp real din rețeta pizzei — exact ingredientele pe care le primești.</p>
+        </header>
+
+        <div class="toolbar reveal">
+          <div class="chips" id="filters" role="tablist" aria-label="Filtrează după categorie"></div>
+          <div class="toolbar__right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="search" placeholder="Caută pizza sau ingredient…" aria-label="Caută în meniu" autocomplete="off">
+            </label>
+            <select id="sort" class="select" aria-label="Sortează">
+              <option value="popular">Recomandate</option>
+              <option value="price-asc">Preț crescător</option>
+              <option value="price-desc">Preț descrescător</option>
+              <option value="name">Alfabetic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        <p class="empty" id="menuEmpty" hidden>Nicio pizza nu corespunde căutării. Încearcă altceva — sau <a href="#constructor">construiește-o tu</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================ CONSTRUCTOR ============================ -->
+    <section class="section section--dark" id="constructor">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Atelierul tău</p>
+          <h2>Construiește-ți pizza. <em>Ingredient cu ingredient.</em></h2>
+          <p class="section__lead">Alege baza, brânza și toppingurile — pizza se coace în fața ochilor tăi.</p>
+        </header>
+
+        <div class="builder reveal">
+          <div class="builder__stage">
+            <div class="builder__pizza" id="builderPizza"></div>
+            <div class="builder__meta">
+              <div>
+                <p class="builder__name" id="builderName">Pizza ta</p>
+                <p class="builder__summary" id="builderSummary"></p>
+              </div>
+              <p class="builder__price" id="builderPrice">0 lei</p>
+            </div>
+          </div>
+
+          <form class="builder__panel" id="builderForm" novalidate>
+            <fieldset>
+              <legend><span class="step">1</span> Mărimea</legend>
+              <div class="seg" id="builderSizes"></div>
+            </fieldset>
+            <fieldset>
+              <legend><span class="step">2</span> Baza</legend>
+              <div class="seg" id="builderSauces"></div>
+            </fieldset>
+            <fieldset>
+              <legend><span class="step">3</span> Mozzarella</legend>
+              <div class="range-row">
+                <input type="range" id="builderCheese" min="0" max="2" step="1" value="1" aria-describedby="cheeseLabel">
+                <output id="cheeseLabel">Normală</output>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span class="step">4</span> Toppinguri <small id="toppingCount">(0/6)</small></legend>
+              <div class="toppings" id="builderToppings"></div>
+            </fieldset>
+            <div class="builder__actions">
+              <button type="button" class="btn btn--ghost-light" id="builderRandom">🎲 Surprinde-mă</button>
+              <button type="button" class="btn btn--ghost-light" id="builderReset">Resetează</button>
+              <button type="submit" class="btn btn--primary">Adaugă în coș</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROCES ============================ -->
+    <section class="section" id="proces">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">De la făină la farfurie</p>
+          <h2>Știința din spatele <em>fiecărei felii.</em></h2>
+        </header>
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="timeline__num">01</span>
+            <h3>Frământare</h3>
+            <p>Făină Caputo 00, apă la 18°C, sare de mare și doar 0,1% drojdie. Hidratare de 68% — echilibrul exact între pufos și crocant.</p>
+          </li>
+          <li class="reveal">
+            <span class="timeline__num">02</span>
+            <h3>Maturare 48h</h3>
+            <p>Fermentare lentă la rece, la 4°C. Enzimele descompun amidonul în zaharuri simple: aluatul devine ușor de digerat și plin de aromă.</p>
+          </li>
+          <li class="reveal">
+            <span class="timeline__num">03</span>
+            <h3>Întindere manuală</h3>
+            <p>Niciodată cu sucitorul. Împingem aerul spre margine cu degetele, pentru acel „cornicione" înalt și aerat.</p>
+          </li>
+          <li class="reveal">
+            <span class="timeline__num">04</span>
+            <h3>90 de secunde</h3>
+            <p>Cuptor pe lemn de fag la 485°C. Reacția Maillard face restul: margine leopardată, centru moale, ingrediente vii.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ RECENZII ============================ -->
+    <section class="section section--tint" id="recenzii">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Ce spun clienții</p>
+          <h2>4,9 din 5. <em>Și încă numărăm.</em></h2>
+        </header>
+        <div class="carousel reveal" id="carousel" aria-roledescription="carusel">
+          <div class="carousel__track" id="carouselTrack">
+            <figure class="quote">
+              <blockquote>„Cea mai bună margherita pe care am mâncat-o în afara Neapolelui. Marginea aceea leopardată e pur și simplu artă."</blockquote>
+              <figcaption><span class="avatar" style="--h:12">AM</span><span><strong>Andrei M.</strong><small>Client fidel din 2020</small></span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>„Am comandat la 23:40 după sesiune. A ajuns în 22 de minute, încă fierbinte. Diavola m-a salvat de la examen."</blockquote>
+              <figcaption><span class="avatar" style="--h:200">IR</span><span><strong>Ioana R.</strong><small>Studentă, anul II</small></span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>„Constructorul de pizza e genial — am văzut exact ce primesc. Și chiar a arătat la fel când a sosit."</blockquote>
+              <figcaption><span class="avatar" style="--h:120">DP</span><span><strong>Dan P.</strong><small>Inginer software</small></span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>„Tartufo Nero merită fiecare leu. Aluatul e atât de ușor încât am mâncat una întreagă fără nicio remușcare."</blockquote>
+              <figcaption><span class="avatar" style="--h:40">EC</span><span><strong>Elena C.</strong><small>Food blogger</small></span></figcaption>
+            </figure>
+          </div>
+          <div class="carousel__nav">
+            <button class="icon-btn" id="prevQuote" aria-label="Recenzia anterioară">←</button>
+            <div class="dots" id="carouselDots"></div>
+            <button class="icon-btn" id="nextQuote" aria-label="Recenzia următoare">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT + FAQ ============================ -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div class="reveal">
+          <p class="eyebrow">Vino la noi</p>
+          <h2>Te așteptăm <em>la cuptor.</em></h2>
+          <ul class="info-list">
+            <li><span aria-hidden="true">📍</span><div><strong>Adresă</strong><p>Strada Exemplului nr. 42, București</p></div></li>
+            <li><span aria-hidden="true">📞</span><div><strong>Telefon</strong><p><a href="tel:+40700000000">0700 000 000</a></p></div></li>
+            <li><span aria-hidden="true">✉️</span><div><strong>Email</strong><p><a href="mailto:comenzi@fornovero.example">comenzi@fornovero.example</a></p></div></li>
+          </ul>
+          <table class="hours" id="hoursTable" aria-label="Program"></table>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">Întrebări frecvente</p>
+          <div class="faq">
+            <details open>
+              <summary>Cât durează livrarea?</summary>
+              <p>În medie 25–30 de minute în zona centrală. Pizza se coace în 90 de secunde, restul e drumul — folosim cutii ventilate ca să nu se înmoaie blatul.</p>
+            </details>
+            <details>
+              <summary>Aveți opțiuni fără gluten sau vegane?</summary>
+              <p>Avem blat fără gluten (+8 lei) preparat separat și mozzarella vegană la cerere. Menționează în observațiile comenzii.</p>
+            </details>
+            <details>
+              <summary>Livrarea este gratuită?</summary>
+              <p>Da, pentru comenzi de peste 100 de lei. Sub acest prag, taxa de livrare este de 9 lei.</p>
+            </details>
+            <details>
+              <summary>Aveți reduceri pentru studenți?</summary>
+              <p>Bineînțeles. Folosește codul <code>STUDENT15</code> în coș pentru 15% reducere. Pentru cursanții de Tehnici de programare există și <code>TEHNICI10</code>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="logo logo--light"><span class="logo__text">Forno<em>Vero</em></span></a>
+        <p>Pizza napoletană autentică, făcută cu răbdare și precizie.</p>
+      </div>
+      <form class="newsletter" id="newsletter" novalidate>
+        <label for="nlEmail">Primește oferte săptămânale</label>
+        <div class="newsletter__row">
+          <input type="email" id="nlEmail" placeholder="adresa@email.ro" required>
+          <button class="btn btn--primary" type="submit">Abonează-te</button>
+        </div>
+        <small class="field-error" id="nlError"></small>
+      </form>
+    </div>
+    <div class="container footer__bottom">
+      <small>© <span id="year"></span> Forno Vero · Proiect realizat pentru disciplina <strong>Tehnici de programare</strong></small>
+      <a href="#top" class="to-top">Înapoi sus ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============================ COȘ (sertar lateral) ============================ -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cart" aria-label="Coșul de cumpărături" aria-hidden="true">
+    <header class="drawer__head">
+      <h2>Coșul tău</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Închide coșul">✕</button>
+    </header>
+    <div class="drawer__body">
+      <div class="free-bar" id="freeBar">
+        <p id="freeText"></p>
+        <div class="free-bar__track"><div class="free-bar__fill" id="freeFill"></div></div>
+      </div>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty__icon" aria-hidden="true">🍕</div>
+        <p>Coșul e gol. <br>O pizza bună nu așteaptă.</p>
+        <a href="#meniu" class="btn btn--primary" data-close-cart>Vezi meniul</a>
+      </div>
+    </div>
+    <footer class="drawer__foot" id="cartFoot">
+      <form class="promo" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Cod promoțional" aria-label="Cod promoțional" autocomplete="off">
+        <button type="submit" class="btn btn--small">Aplică</button>
+      </form>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="tSub">0 lei</dd></div>
+        <div id="tDiscRow" hidden><dt>Reducere <span id="tDiscCode"></span></dt><dd id="tDisc">0 lei</dd></div>
+        <div><dt>Livrare</dt><dd id="tDel">0 lei</dd></div>
+        <div class="totals__grand"><dt>Total</dt><dd id="tTotal">0 lei</dd></div>
+      </dl>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Finalizează comanda</button>
+    </footer>
+  </aside>
+
+  <!-- ============================ CHECKOUT ============================ -->
+  <dialog class="modal" id="checkout" aria-labelledby="checkoutTitle">
+    <div class="modal__inner" id="checkoutForm-wrap">
+      <header class="modal__head">
+        <h2 id="checkoutTitle">Detalii livrare</h2>
+        <button class="icon-btn" data-close-modal aria-label="Închide">✕</button>
+      </header>
+      <form id="checkoutForm" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fName">Nume complet</label>
+            <input id="fName" name="name" autocomplete="name" required minlength="3">
+            <small class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="fPhone">Telefon</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required>
+            <small class="field-error"></small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fAddress">Adresă de livrare</label>
+          <input id="fAddress" name="address" autocomplete="street-address" placeholder="Stradă, număr, bloc, apartament" required minlength="8">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="fNotes">Observații <span class="muted">(opțional)</span></label>
+          <textarea id="fNotes" name="notes" rows="2" maxlength="200" placeholder="Interfon, etaj, fără ceapă…"></textarea>
+        </div>
+        <fieldset class="field">
+          <legend>Plata</legend>
+          <div class="seg seg--light">
+            <label><input type="radio" name="pay" value="card" checked><span>💳 Card la livrare</span></label>
+            <label><input type="radio" name="pay" value="cash"><span>💵 Numerar</span></label>
+          </div>
+        </fieldset>
+        <div class="modal__total"><span>De plată</span><strong id="checkoutTotal">0 lei</strong></div>
+        <button type="submit" class="btn btn--primary btn--block">Trimite comanda</button>
+      </form>
+    </div>
+
+    <div class="modal__inner success" id="checkoutSuccess" hidden>
+      <div class="success__check" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
+      </div>
+      <h2>Mulțumim, <span id="sName"></span>!</h2>
+      <p>Comanda <strong id="sOrder"></strong> a fost înregistrată. Estimare livrare: <strong id="sEta"></strong>.</p>
+      <ol class="tracker" id="tracker">
+        <li>Primită</li><li>În cuptor</li><li>Pe drum</li><li>Livrată</li>
+      </ol>
+      <button class="btn btn--primary" data-close-modal>Închide</button>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pizza.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
